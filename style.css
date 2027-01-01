@@ -1,0 +1,58 @@
+:root{--bg:#7B3F00;--card:#f7ead8;--ink:#3b2000;--gold:#e8b86d}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"EB Garamond",Garamond,serif;font-size:18px;padding:env(safe-area-inset-top,0px) 0 0}
+h1,h2,.clock,.brand{font-family:Etna,"Trebuchet MS",sans-serif;font-weight:700}
+h1{font-size:18px;margin:0 0 12px;color:#f5dcb0}
+h2{font-size:16px;margin:0 0 8px}
+.screen{display:none;padding:16px 16px 96px;animation:fade .5s}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 16px #0005}
+.opt{display:inline-block;background:var(--card);border:0;border-radius:26px;padding:34px 26px;margin:12px;font:inherit;font-size:20px;cursor:pointer;box-shadow:0 12px 24px #0006;min-width:200px;animation:sway 5s ease-in-out infinite}
+.pop{animation:float .8s ease}
+@keyframes float{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.08)}100%{transform:translateY(0) scale(1)}}
+.start{display:flex;flex-direction:column;align-items:center;min-height:90vh;justify-content:center;text-align:center;padding-bottom:60px}
+.clock{font-size:52px;color:var(--gold)}
+.hid{font-size:12px;opacity:.75}
+button.primary{background:var(--gold);border:0;border-radius:26px;padding:14px 28px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;margin-top:18px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+nav{position:fixed;bottom:0;left:0;right:0;display:none;background:#4a2300;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;color:#f5dcb0;font:inherit;font-size:14px;padding:6px 0;cursor:pointer}
+nav button.on{color:var(--gold);font-weight:700}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #0001;flex-wrap:wrap}
+input,select{font:inherit;padding:6px;border-radius:8px;border:1px solid #0003;background:#fff;color:var(--ink);max-width:100%}
+.mood{padding:8px 12px;border-radius:14px;margin:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.day{background:#fff9;border-radius:8px;text-align:center;padding:3px 0;font-size:12px}
+.tank{width:22px;height:34px;margin:3px auto 0;border:2px solid var(--bg);border-radius:6px;position:relative;overflow:hidden;background:#fff}
+.water{position:absolute;bottom:0;left:0;right:0;background:#3fa7e0;transition:height 1s ease}
+.water::after{content:"";position:absolute;top:-5px;left:-12px;width:200%;height:10px;background:#3fa7e0;border-radius:45%;animation:wave 2.4s linear infinite}
+@keyframes wave{to{transform:translateX(12px)}}
+.book{display:inline-block;font-size:34px;animation:float 2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.opt:nth-child(2){animation-delay:-1.2s}.opt:nth-child(3){animation-delay:-2.4s}.opt:nth-child(4){animation-delay:-3.6s}
+.mood{padding:8px 12px;min-width:0;font-size:14px;border-radius:14px;margin:4px;animation:none;box-shadow:0 2px 6px #0004}
+#menu{background:radial-gradient(circle at 20% 30%,#b06a2a55,transparent 45%),radial-gradient(circle at 80% 70%,#e8b86d44,transparent 45%);background-size:150% 150%}
+#menu.on{animation:fade .5s ease,glow 14s ease-in-out infinite alternate}
+@keyframes glow{from{background-position:0% 0%}to{background-position:100% 100%}}
+#start{background:radial-gradient(circle at 25% 20%,#b06a2a66,transparent 45%),radial-gradient(circle at 75% 80%,#e8b86d44,transparent 50%);background-size:150% 150%}
+#start.on{animation:fade .5s ease,glow 16s ease-in-out infinite alternate}
+.hero{font-family:Fredoka,sans-serif;font-size:44px;line-height:1.1;color:#ffe3a3;margin:0 0 6px;text-shadow:0 4px 0 #4a2300;animation:bob 3s ease-in-out infinite}
+.hello{font-family:Fredoka,sans-serif;font-size:20px;color:#f5dcb0;margin:0 0 16px}
+.clock{font-family:Fredoka,sans-serif;font-size:76px;line-height:1}
+#hijri{font-family:Fredoka,sans-serif;font-size:20px}
+.start h2{font-family:Fredoka,sans-serif;font-size:24px}
+.start .row{font-size:19px}
+.start button.primary{font-family:Fredoka,sans-serif;font-size:24px;padding:18px 38px;border-radius:32px;box-shadow:0 8px 0 #9a6a2a}
+.opt{background:linear-gradient(160deg,#4aa3f0,#2670c8);color:#fff;text-shadow:0 2px 0 #1a4f8f;font-family:Fredoka,sans-serif;font-weight:500}
+.screen h1{font-family:Fredoka,sans-serif;font-size:32px;color:#ffe3a3;text-shadow:0 3px 0 #4a2300;margin:0 0 14px}
+.screen h2{font-family:Fredoka,sans-serif;font-size:24px;color:#2670c8}
+.card{border-radius:24px;border-top:6px solid #4aa3f0}
+.hid{font-size:15px;opacity:.85}
+.day{font-size:15px;border-radius:12px}
+.mood{font-size:17px;font-family:Fredoka,sans-serif}
+nav button{font-size:17px;font-family:Fredoka,sans-serif}
+#target,#quote,#recap,#cal{background:radial-gradient(circle at 10% 10%,#4aa3f033,transparent 40%),radial-gradient(circle at 90% 90%,#ffd36e33,transparent 40%)}
+.row{font-size:18px}
+button{font-family:Fredoka,sans-serif}
