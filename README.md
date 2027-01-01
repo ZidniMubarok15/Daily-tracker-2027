@@ -5,8 +5,8 @@ Aplikasi pelacak harian satu halaman (HTML, CSS, JavaScript), bertema cokelat, d
 ## Cara menjalankan
 
 1. Simpan `index.html` di satu folder.
-2. Buka file tersebut di browser (Chrome, Edge, Firefox, atau Safari). Tidak perlu server atau instalasi.
-3. Untuk membagikannya secara online, unggah `index.html` ke layanan hosting statis apa pun (misalnya GitHub Pages atau Netlify).
+2. Buka `index.html` di browser (Chrome, Edge, Firefox, atau Safari). Tidak perlu server atau instalasi.
+3. Berkas ini juga dipublikasikan melalui GitHub Pages: https://zidnimubarok15.github.io/Daily-tracker-2027/
 
 Data disimpan di penyimpanan browser (`localStorage`) pada perangkat yang sama. Membuka aplikasi dari browser lain atau perangkat lain akan mulai dari data kosong.
 
@@ -45,6 +45,6 @@ Musik latar ringan diputar di halaman Target, Kutipan, Rekap, dan Kalender, lalu
 
 ```
 daily-tracker-2027/
-├── index.html   # seluruh aplikasi (HTML + CSS + JavaScript)
+├── index.html   # aplikasi mandiri (HTML, CSS, dan JavaScript)
 └── README.md    # dokumen ini
 ```

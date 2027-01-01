@@ -76,7 +76,10 @@ setInterval(()=>{const n=new Date();document.getElementById('clock').textContent
 
 function renderTarget(){
   const k=today(),done=S.log[k]||[];
-  let h='<div class="card"><h2>Target hari ini</h2>';
+  const completed=S.tasks.filter(t=>done.includes(t.id)).length;
+  const progress=S.tasks.length?Math.round(completed/S.tasks.length*100):0;
+  let h=`<div class="card progress-card"><div class="progress-heading"><h2>Progres hari ini</h2><strong>${progress}%</strong></div><div class="progress-track" role="progressbar" aria-label="Progres target hari ini" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><div class="progress-fill" style="width:${progress}%"></div></div><p class="hid">${completed} dari ${S.tasks.length} target selesai${progress===100?' — semua target tercapai! 🎉':''}</p></div>`;
+  h+='<div class="card"><h2>Target hari ini</h2>';
   S.tasks.forEach(t=>{
     h+=`<div class="row"><label style="flex:1;display:flex;gap:8px;align-items:center"><input type="checkbox" ${done.includes(t.id)?'checked':''} onchange="tog(${t.id},this.checked)"><span style="color:${col(t)}">${t.ico} ${esc(t.n)}</span> <span class="hid">(${esc(t.c)})</span></label><button onclick="delT(${t.id})">✕</button></div>`;
   });
@@ -148,8 +151,8 @@ function tankCal(){
   const first=new Date(2027,CM,1).getDay(),days=new Date(2027,CM+1,0).getDate();
   for(let i=0;i<first;i++)h+='<div></div>';
   for(let d=1;d<=days;d++){
-    const dt=new Date(2027,CM,d),k=key(dt),done=(S.log[k]||[]).length,tot=S.tasks.length;
-    const pct=tot?Math.round(done/tot*100):0,hj=hijri(dt),hol=HOL[hj.month+'-'+hj.day];
+    const dt=new Date(2027,CM,d),k=key(dt),done=(S.log[k]||[]).filter(id=>S.tasks.some(t=>t.id===id)).length,tot=S.tasks.length;
+    const pct=tot?Math.min(100,Math.round(done/tot*100)):0,hj=hijri(dt),hol=HOL[hj.month+'-'+hj.day];
     h+=`<div class="day" title="${hol||''}"><b>${d}</b> <span class="hid">${hj.day}</span><div class="tank"><div class="water" style="height:${pct}%"></div></div>${hol?'<div class="hid">•</div>':''}</div>`;
   }
   h+='</div><p class="hid" style="margin-top:8px">Air naik mengikuti target harian. Penuh jika semua target selesai. Tanggal hijriah perkiraan.</p></div>';

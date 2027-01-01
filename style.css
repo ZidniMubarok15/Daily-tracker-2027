@@ -18,7 +18,7 @@ h2{font-size:16px;margin:0 0 8px}
 button.primary{background:var(--gold);border:0;border-radius:26px;padding:14px 28px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;margin-top:18px;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 nav{position:fixed;bottom:0;left:0;right:0;display:none;background:#4a2300;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;background:none;border:0;color:#f5dcb0;font:inherit;font-size:14px;padding:6px 0;cursor:pointer}
+nav button{flex:1;min-width:0;background:none;border:0;color:#f5dcb0;font:inherit;font-size:14px;padding:6px 2px;cursor:pointer}
 nav button.on{color:var(--gold);font-weight:700}
 .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #0001;flex-wrap:wrap}
 input,select{font:inherit;padding:6px;border-radius:8px;border:1px solid #0003;background:#fff;color:var(--ink);max-width:100%}
@@ -56,3 +56,13 @@ nav button{font-size:17px;font-family:Fredoka,sans-serif}
 #target,#quote,#recap,#cal{background:radial-gradient(circle at 10% 10%,#4aa3f033,transparent 40%),radial-gradient(circle at 90% 90%,#ffd36e33,transparent 40%)}
 .row{font-size:18px}
 button{font-family:Fredoka,sans-serif}
+.progress-card{border-top-color:var(--gold)}
+.progress-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.progress-heading strong{font:700 24px Fredoka,sans-serif;color:#2670c8}
+.progress-track{height:14px;border-radius:99px;background:#0001;overflow:hidden}
+.progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#4aa3f0,#2670c8);transition:width .35s ease}
+@media(max-width:480px){
+  nav button{font-size:12px}
+  .screen{padding-left:12px;padding-right:12px}
+  .opt{min-width:0}
+}

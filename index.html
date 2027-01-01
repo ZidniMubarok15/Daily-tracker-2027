@@ -5,9 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daily Tracker 2027</title>
 <meta name="claude:search" content="Aplikasi pelacak harian tahun 2027 bertema cokelat: target kegiatan, kutipan hadis dan tasawuf, rekap diagram lingkaran, kalender hijriah, dan jadwal waktu salat.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--bg:#7B3F00;--card:#f7ead8;--ink:#3b2000;--gold:#e8b86d}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"EB Garamond",Garamond,serif;font-size:18px;padding:env(safe-area-inset-top,0px) 0 0}
+h1,h2,.clock,.brand{font-family:Etna,"Trebuchet MS",sans-serif;font-weight:700}
+h1{font-size:18px;margin:0 0 12px;color:#f5dcb0}
+h2{font-size:16px;margin:0 0 8px}
+.screen{display:none;padding:16px 16px 96px;animation:fade .5s}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 16px #0005}
+.opt{display:inline-block;background:var(--card);border:0;border-radius:26px;padding:34px 26px;margin:12px;font:inherit;font-size:20px;cursor:pointer;box-shadow:0 12px 24px #0006;min-width:200px;animation:sway 5s ease-in-out infinite}
+.pop{animation:float .8s ease}
+@keyframes float{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.08)}100%{transform:translateY(0) scale(1)}}
+.start{display:flex;flex-direction:column;align-items:center;min-height:90vh;justify-content:center;text-align:center;padding-bottom:60px}
+.clock{font-size:52px;color:var(--gold)}
+.hid{font-size:12px;opacity:.75}
+button.primary{background:var(--gold);border:0;border-radius:26px;padding:14px 28px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;margin-top:18px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+nav{position:fixed;bottom:0;left:0;right:0;display:none;background:#4a2300;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;min-width:0;background:none;border:0;color:#f5dcb0;font:inherit;font-size:14px;padding:6px 2px;cursor:pointer}
+nav button.on{color:var(--gold);font-weight:700}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #0001;flex-wrap:wrap}
+input,select{font:inherit;padding:6px;border-radius:8px;border:1px solid #0003;background:#fff;color:var(--ink);max-width:100%}
+.mood{padding:8px 12px;border-radius:14px;margin:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.day{background:#fff9;border-radius:8px;text-align:center;padding:3px 0;font-size:12px}
+.tank{width:22px;height:34px;margin:3px auto 0;border:2px solid var(--bg);border-radius:6px;position:relative;overflow:hidden;background:#fff}
+.water{position:absolute;bottom:0;left:0;right:0;background:#3fa7e0;transition:height 1s ease}
+.water::after{content:"";position:absolute;top:-5px;left:-12px;width:200%;height:10px;background:#3fa7e0;border-radius:45%;animation:wave 2.4s linear infinite}
+@keyframes wave{to{transform:translateX(12px)}}
+.book{display:inline-block;font-size:34px;animation:float 2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.opt:nth-child(2){animation-delay:-1.2s}.opt:nth-child(3){animation-delay:-2.4s}.opt:nth-child(4){animation-delay:-3.6s}
+.mood{padding:8px 12px;min-width:0;font-size:14px;border-radius:14px;margin:4px;animation:none;box-shadow:0 2px 6px #0004}
+#menu{background:radial-gradient(circle at 20% 30%,#b06a2a55,transparent 45%),radial-gradient(circle at 80% 70%,#e8b86d44,transparent 45%);background-size:150% 150%}
+#menu.on{animation:fade .5s ease,glow 14s ease-in-out infinite alternate}
+@keyframes glow{from{background-position:0% 0%}to{background-position:100% 100%}}
+#start{background:radial-gradient(circle at 25% 20%,#b06a2a66,transparent 45%),radial-gradient(circle at 75% 80%,#e8b86d44,transparent 50%);background-size:150% 150%}
+#start.on{animation:fade .5s ease,glow 16s ease-in-out infinite alternate}
+.hero{font-family:Fredoka,sans-serif;font-size:44px;line-height:1.1;color:#ffe3a3;margin:0 0 6px;text-shadow:0 4px 0 #4a2300;animation:bob 3s ease-in-out infinite}
+.hello{font-family:Fredoka,sans-serif;font-size:20px;color:#f5dcb0;margin:0 0 16px}
+.clock{font-family:Fredoka,sans-serif;font-size:76px;line-height:1}
+#hijri{font-family:Fredoka,sans-serif;font-size:20px}
+.start h2{font-family:Fredoka,sans-serif;font-size:24px}
+.start .row{font-size:19px}
+.start button.primary{font-family:Fredoka,sans-serif;font-size:24px;padding:18px 38px;border-radius:32px;box-shadow:0 8px 0 #9a6a2a}
+.opt{background:linear-gradient(160deg,#4aa3f0,#2670c8);color:#fff;text-shadow:0 2px 0 #1a4f8f;font-family:Fredoka,sans-serif;font-weight:500}
+.screen h1{font-family:Fredoka,sans-serif;font-size:32px;color:#ffe3a3;text-shadow:0 3px 0 #4a2300;margin:0 0 14px}
+.screen h2{font-family:Fredoka,sans-serif;font-size:24px;color:#2670c8}
+.card{border-radius:24px;border-top:6px solid #4aa3f0}
+.hid{font-size:15px;opacity:.85}
+.day{font-size:15px;border-radius:12px}
+.mood{font-size:17px;font-family:Fredoka,sans-serif}
+nav button{font-size:17px;font-family:Fredoka,sans-serif}
+#target,#quote,#recap,#cal{background:radial-gradient(circle at 10% 10%,#4aa3f033,transparent 40%),radial-gradient(circle at 90% 90%,#ffd36e33,transparent 40%)}
+.row{font-size:18px}
+button{font-family:Fredoka,sans-serif}
+.progress-card{border-top-color:var(--gold)}
+.progress-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.progress-heading strong{font:700 24px Fredoka,sans-serif;color:#2670c8}
+.progress-track{height:14px;border-radius:99px;background:#0001;overflow:hidden}
+.progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#4aa3f0,#2670c8);transition:width .35s ease}
+@media(max-width:480px){
+  nav button{font-size:12px}
+  .screen{padding-left:12px;padding-right:12px}
+  .opt{min-width:0}
+}
+
+</style>
 </head>
 <body>
 
@@ -37,13 +108,252 @@
 <section id="recap" class="screen"><h1>Rekap</h1><div id="recap-body"></div></section>
 <section id="cal" class="screen"><h1>Kalender 2027</h1><div id="cal-body"></div></section>
 
-<nav id="nav">
-  <button data-p="target" onclick="go('target')">Target</button>
-  <button data-p="quote" onclick="go('quote')">Kutipan</button>
-  <button data-p="recap" onclick="go('recap')">Rekap</button>
-  <button data-p="cal" onclick="go('cal')">Kalender</button>
+<nav id="nav" aria-label="Navigasi utama">
+  <button data-p="menu" onclick="go('menu')">⌂ Menu</button>
+  <button data-p="target" onclick="go('target')">🎯 Target</button>
+  <button data-p="quote" onclick="go('quote')">📖 Kutipan</button>
+  <button data-p="recap" onclick="go('recap')">🥧 Rekap</button>
+  <button data-p="cal" onclick="go('cal')">🗓️ Kalender</button>
 </nav>
 
-<script src="app.js"></script>
+<script>
+const PAL=['#2e7d32','#6a1b9a','#1565c0','#ef6c00','#c62828','#00838f'];
+const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HM=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadan','Syawal','Zulkaidah','Zulhijah'];
+const HOL={'1-1':'Tahun Baru Hijriah','1-10':'Asyura','3-12':'Maulid Nabi','7-27':"Isra' Mi'raj",'8-15':"Nisfu Sya'ban",'9-1':'Awal Ramadan','10-1':'Idul Fitri','12-10':'Idul Adha'};
+const Q=[
+ {t:'Hadis',x:'Sesungguhnya setiap amal tergantung niatnya.',r:'HR. al-Bukhari no. 1 dan Muslim no. 1907, riwayat Umar bin al-Khattab'},
+ {t:'Hadis',x:'Orang kuat bukanlah yang pandai bergulat, tetapi yang mampu menahan diri ketika marah.',r:'HR. al-Bukhari no. 6114 dan Muslim no. 2609'},
+ {t:'Hadis',x:'Tidak sempurna iman seseorang hingga ia mencintai saudaranya sebagaimana ia mencintai dirinya sendiri.',r:'HR. al-Bukhari no. 13 dan Muslim no. 45'},
+ {t:'Tasawuf',x:'Ringkasan: hati yang bersih tumbuh dari latihan melawan hawa nafsu secara terus-menerus, bukan dari sekali usaha.',r:"Imam al-Ghazali, Ihya' Ulumuddin, Kitab Riyadhah an-Nafs (ringkasan makna, bukan kutipan harfiah)"}
+];
+
+function load(){try{return JSON.parse(localStorage.getItem('dt2027'))}catch(e){return null}}
+function save(){try{localStorage.setItem('dt2027',JSON.stringify(S))}catch(e){}}
+let S=load()||{tasks:[{id:1,n:'Salat lima waktu',c:'Ibadah',ico:'🕌'},{id:2,n:'Zikir pagi & petang',c:'Zikir',ico:'📿'},{id:3,n:'Membaca kitab',c:'Kutipan',ico:'📖'},{id:4,n:'Olahraga',c:'Kesehatan',ico:'🏃'}],log:{},mood:{},loc:{lat:-6.2,lng:106.85,tz:7}};
+let CM=new Date().getMonth(), RECAP=[];
+
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>key(new Date());
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=t=>PAL[S.tasks.indexOf(t)%PAL.length];
+
+function hijri(d){const p={};new Intl.DateTimeFormat('id-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d).forEach(x=>p[x.type]=+x.value);return{day:p.day,month:p.month,year:p.year}}
+
+function sunTimes(d,lat,lng,tz){
+  const r=Math.PI/180;
+  const n=(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/86400000;
+  const g=(357.529+0.98560028*n)*r, q=280.459+0.98564736*n;
+  const L=(q+1.915*Math.sin(g)+0.02*Math.sin(2*g))*r;
+  const e=(23.439-0.00000036*n)*r;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/r/15;
+  let eq=q/15-ra; while(eq>12)eq-=24; while(eq<-12)eq+=24;
+  const dec=Math.asin(Math.sin(e)*Math.sin(L));
+  const dhuhr=12+tz-lng/15-eq;
+  const ha=alt=>{const c=(Math.sin(alt*r)-Math.sin(lat*r)*Math.sin(dec))/(Math.cos(lat*r)*Math.cos(dec));return Math.acos(Math.max(-1,Math.min(1,c)))/r/15};
+  const asrAlt=Math.atan(1/(1+Math.abs(Math.tan(lat*r-dec))))/r;
+  return {subuh:dhuhr-ha(-20),dzuhur:dhuhr,ashar:dhuhr+ha(asrAlt),maghrib:dhuhr+ha(-0.833),isya:dhuhr+ha(-18)};
+}
+const hm=h=>{h=(h%24+24)%24;const m=Math.round(h*60);return pad(Math.floor(m/60)%24)+':'+pad(m%60)};
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.getElementById('nav').style.display=(id==='start'||id==='menu')?'none':'flex';
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+  if(id==='start')renderStart();
+  if(id==='target')renderTarget();
+  if(id==='quote')renderQuote();
+  if(id==='recap')renderRecap();
+  if(id==='cal')renderCal();
+  window.scrollTo(0,0);
+  if(['target','quote','recap','cal'].includes(id))playArab();else stopArab();
+}
+
+function pick(id,el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');chime();setTimeout(()=>go(id),480)}
+
+function chimeOld(){
+  try{
+    const A=new (window.AudioContext||window.webkitAudioContext)();
+    [523,659,784,1047].forEach((f,i)=>{
+      const o=A.createOscillator(),g=A.createGain(),t=A.currentTime+i*.16;
+      o.frequency.value=f;o.connect(g);g.connect(A.destination);
+      g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);
+      o.start(t);o.stop(t+.75);
+    });
+  }catch(e){}
+}
+
+function renderStart(){
+  const n=new Date();
+  const h=hijri(n);
+  document.getElementById('hijri').textContent=h.day+' '+HM[h.month-1]+' '+h.year+' H'+(HOL[h.month+'-'+h.day]?' · '+HOL[h.month+'-'+h.day]:'');
+
+}
+
+setInterval(()=>{const n=new Date();document.getElementById('clock').textContent=pad(n.getHours())+':'+pad(n.getMinutes())},1000);
+
+function renderTarget(){
+  const k=today(),done=S.log[k]||[];
+  const completed=S.tasks.filter(t=>done.includes(t.id)).length;
+  const progress=S.tasks.length?Math.round(completed/S.tasks.length*100):0;
+  let h=`<div class="card progress-card"><div class="progress-heading"><h2>Progres hari ini</h2><strong>${progress}%</strong></div><div class="progress-track" role="progressbar" aria-label="Progres target hari ini" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><div class="progress-fill" style="width:${progress}%"></div></div><p class="hid">${completed} dari ${S.tasks.length} target selesai${progress===100?' — semua target tercapai! 🎉':''}</p></div>`;
+  h+='<div class="card"><h2>Target hari ini</h2>';
+  S.tasks.forEach(t=>{
+    h+=`<div class="row"><label style="flex:1;display:flex;gap:8px;align-items:center"><input type="checkbox" ${done.includes(t.id)?'checked':''} onchange="tog(${t.id},this.checked)"><span style="color:${col(t)}">${t.ico} ${esc(t.n)}</span> <span class="hid">(${esc(t.c)})</span></label><button onclick="delT(${t.id})">✕</button></div>`;
+  });
+  h+=`<div class="row" style="margin-top:8px"><input id="nt" placeholder="Kegiatan baru" style="flex:2"><input id="nc" placeholder="Kategori" style="flex:1"><button onclick="addT()">+ Tambah</button></div></div>`;
+  h+=momentumCard();
+  h+='<div class="card"><h2>Mood hari ini</h2>';
+  ['super bahagia','bahagia','normal','jelek'].forEach(m=>{
+    h+=`<button class="opt mood" style="${S.mood[k]===m?'background:var(--gold)':''}" onclick="setMood('${m}')">${m}</button>`;
+  });
+  h+='<p class="hid">Daftar target dipakai sebagai acuan sepekan. Centang harian tetap tersimpan untuk rekap.</p></div>';
+  document.getElementById('target-body').innerHTML=tankCal()+h;
+}
+function tog(id,on){
+  const k=today();S.log[k]=S.log[k]||[];
+  if(on){if(!S.log[k].includes(id))S.log[k].push(id)}else S.log[k]=S.log[k].filter(x=>x!==id);
+  save();renderTarget();
+}
+function addT(){
+  const n=document.getElementById('nt').value.trim();if(!n)return;
+  const c=document.getElementById('nc').value.trim()||'Umum';
+  S.tasks.push({id:Date.now(),n,c,ico:'✨'});save();renderTarget();
+}
+function delT(id){remember();S.tasks=S.tasks.filter(t=>t.id!==id);save();renderTarget()}
+function setMood(m){S.mood[today()]=m;save();renderTarget()}
+
+function renderQuote(){
+  const idx=Math.floor((new Date()-new Date(2027,0,0))/86400000)%Q.length;
+  const q=Q[idx];
+  let h=`<div class="card" style="text-align:center"><div class="book">📖</div><p style="font-size:18px;font-style:italic">“${esc(q.x)}”</p><p class="hid">${esc(q.r)}</p><span class="hid">${q.t} · kutipan hari ini</span></div>`;
+  h+='<div class="card"><h2>Semua kutipan</h2>'+Q.map(x=>`<p><b>${x.t}</b>: ${esc(x.x)}<br><span class="hid">${esc(x.r)}</span></p>`).join('')+'</div>';
+  h+=bioMonthly();
+  document.getElementById('quote-body').innerHTML=h;
+}
+
+function pie(items,total){
+  let a=-Math.PI/2,svg='';
+  items.filter(x=>x.n>0).forEach(it=>{
+    const f=it.n/total;
+    if(f>=1){svg+=`<circle cx="60" cy="60" r="56" fill="${it.col}" style="cursor:pointer" onclick="show(${it.i})"/>`;return}
+    const b=a+f*2*Math.PI;
+    const x1=60+56*Math.cos(a),y1=60+56*Math.sin(a),x2=60+56*Math.cos(b),y2=60+56*Math.sin(b);
+    svg+=`<path d="M60 60 L${x1} ${y1} A56 56 0 ${f>.5?1:0} 1 ${x2} ${y2} Z" fill="${it.col}" style="cursor:pointer" onclick="show(${it.i})"/>`;
+    a=b;
+  });
+  return `<svg viewBox="0 0 120 120" width="200" style="display:block;margin:auto">${svg}</svg>`;
+}
+function show(i){
+  const total=RECAP.reduce((a,b)=>a+b.n,0);
+  document.getElementById('detail').innerHTML=RECAP.map(x=>`<div class="row" style="${x.i===i?'font-weight:700':''}"><span style="width:12px;height:12px;background:${x.col};display:inline-block;border-radius:3px"></span>${x.ico} ${esc(x.name)} — ${x.n} kali · ${total?Math.round(x.n/total*100):0}%</div>`).join('');
+}
+function renderRecapOld(){
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(key(d))}
+  const cnt={};S.tasks.forEach(t=>cnt[t.id]=0);
+  days.forEach(k=>(S.log[k]||[]).forEach(id=>{if(id in cnt)cnt[id]++}));
+  const total=Object.values(cnt).reduce((a,b)=>a+b,0);
+  RECAP=S.tasks.map((t,i)=>({i,n:cnt[t.id],name:t.n,ico:t.ico,col:PAL[i%PAL.length]}));
+  let h='<div class="card"><h2>Rekap 7 hari terakhir</h2>';
+  h+=total?pie(RECAP,total)+'<div id="detail" class="hid" style="margin-top:8px">Ketuk warna pada diagram untuk melihat rincian persen.</div>':'<p>Belum ada centang pekan ini.</p>';
+  h+='</div>';
+  const prefix=today().slice(0,7),mc={bahagia:0,'biasa saja':0,jelek:0,normal:0};
+  Object.entries(S.mood).forEach(([k,v])=>{if(k.startsWith(prefix)&&v in mc)mc[v]++});
+  h+='<div class="card"><h2>Mood bulan ini</h2>'+Object.entries(mc).map(([k,v])=>`<div class="row"><span style="width:110px">${k}</span><div style="height:12px;background:var(--gold);width:${v*24}px;border-radius:6px;min-width:2px"></div> ${v}</div>`).join('')+'</div>';
+  document.getElementById('recap-body').innerHTML=h;
+}
+
+function tankCal(){
+  let h=`<div class="card"><select onchange="CM=+this.value;renderTarget()">${MN.map((n,i)=>`<option value="${i}" ${i===CM?'selected':''}>${n} 2027</option>`).join('')}</select>`;
+  h+='<div class="cal">'+['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>`<div class="hid">${x}</div>`).join('');
+  const first=new Date(2027,CM,1).getDay(),days=new Date(2027,CM+1,0).getDate();
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=days;d++){
+    const dt=new Date(2027,CM,d),k=key(dt),done=(S.log[k]||[]).filter(id=>S.tasks.some(t=>t.id===id)).length,tot=S.tasks.length;
+    const pct=tot?Math.min(100,Math.round(done/tot*100)):0,hj=hijri(dt),hol=HOL[hj.month+'-'+hj.day];
+    h+=`<div class="day" title="${hol||''}"><b>${d}</b> <span class="hid">${hj.day}</span><div class="tank"><div class="water" style="height:${pct}%"></div></div>${hol?'<div class="hid">•</div>':''}</div>`;
+  }
+  h+='</div><p class="hid" style="margin-top:8px">Air naik mengikuti target harian. Penuh jika semua target selesai. Tanggal hijriah perkiraan.</p></div>';
+  return h;
+}
+const HOLN={'1-1':'Tahun Baru Masehi','5-1':'Hari Buruh Internasional','6-1':'Hari Lahir Pancasila','8-17':'Hari Kemerdekaan RI','12-25':'Hari Raya Natal'};
+function renderCal(){
+  const sel=`<select onchange="CM=+this.value;renderCal()">${MN.map((n,i)=>`<option value="${i}" ${i===CM?'selected':''}>${n} 2027</option>`).join('')}</select>`;
+  const first=new Date(2027,CM,1).getDay(),days=new Date(2027,CM+1,0).getDate();
+  const h1=hijri(new Date(2027,CM,1)),h2=hijri(new Date(2027,CM,days));
+  const hr=h1.month===h2.month?HM[h1.month-1]+' '+h1.year:HM[h1.month-1]+' – '+HM[h2.month-1]+' '+h2.year;
+  let g='<div class="cal">'+['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>`<div class="hid">${x}</div>`).join('');
+  for(let i=0;i<first;i++)g+='<div></div>';
+  const ev=[];
+  for(let d=1;d<=days;d++){
+    const hj=hijri(new Date(2027,CM,d)),hn=HOLN[(CM+1)+'-'+d],hv=HOL[hj.month+'-'+hj.day];
+    if(hn)ev.push(`${d} ${MN[CM]}: ${hn} (nasional)`);
+    if(hv)ev.push(`${hj.day} ${HM[hj.month-1]}: ${hv} (hijriah)`);
+    g+=`<div class="day" style="${(hn||hv)?'outline:2px solid var(--gold)':''}"><b>${d}</b><div class="hid">${hj.day}</div></div>`;
+  }
+  g+='</div>';
+  document.getElementById('cal-body').innerHTML=
+    `<div class="card">${sel}<h2 style="margin-top:8px">Kalender Nasional (Masehi)</h2><div class="hid">${MN[CM]} 2027</div></div>`+
+    `<div class="card"><h2>Kalender Hijriah</h2><div class="hid">${hr} H</div></div>`+
+    `<div class="card">${g}</div>`+
+    `<div class="card"><h2>Hari penting bulan ini</h2>${ev.length?ev.map(e=>`<div class="row">${e}</div>`).join(''):'<p class="hid">Tidak ada hari besar pada bulan ini.</p>'}</div>`;
+}
+let RANGE=7;
+function remember(){S.names=S.names||{};S.tasks.forEach(t=>{S.names[t.id]={n:t.n,ico:t.ico,c:t.c}})}
+function momentumCard(){const v=(S.journal&&S.journal[today()])||{r:''};return `<div class="card"><h2>🪞 Refleksi diri</h2><p class="hid">Tulis apa yang kamu rasakan, pelajari, atau perbaiki hari ini.</p><label>Refleksi hari ini<br><textarea id="jr" rows="5" style="width:100%;font:inherit;font-size:18px;border-radius:14px;padding:8px;border:1px solid #0003">${esc(v.r)}</textarea></label><button class="primary" style="font-size:18px;padding:10px 22px;animation:none;margin-top:10px" onclick="saveJ()">Simpan 💛</button></div>`}
+function saveJ(){S.journal=S.journal||{};S.journal[today()]={r:document.getElementById('jr').value.trim()};save();renderTarget()}
+function pieR(items,total){let a=-Math.PI/2,svg='';items.filter(x=>x.n>0).forEach(it=>{const f=it.n/total;if(f>=1){svg+=`<circle cx="60" cy="60" r="56" fill="${it.col}" style="cursor:pointer" onclick="hiR(${it.i})"/>`;return}const b=a+f*2*Math.PI;const x1=60+56*Math.cos(a),y1=60+56*Math.sin(a),x2=60+56*Math.cos(b),y2=60+56*Math.sin(b);svg+=`<path d="M60 60 L${x1} ${y1} A56 56 0 ${f>.5?1:0} 1 ${x2} ${y2} Z" fill="${it.col}" stroke="#fff" stroke-width="2" style="cursor:pointer" onclick="hiR(${it.i})"/>`;a=b});return `<svg viewBox="0 0 120 120" width="220" style="display:block;margin:8px auto">${svg}</svg>`}
+function hiR(i){const tot=RECAP.reduce((a,b)=>a+b.n,0),x=RECAP.find(r=>r.i===i),days=RANGE;document.getElementById('detail').innerHTML=`<div style="display:flex;align-items:center;gap:8px;font-size:20px"><span style="width:16px;height:16px;border-radius:4px;background:${x.col};display:inline-block"></span><b>${x.ico} ${esc(x.name)}</b></div><p style="margin:6px 0">Goal tercapai <b>${x.n} dari ${days} hari</b>, yaitu <b style="font-size:22px">${Math.round(x.n/days*100)}%</b></p><p class="hid">Sekitar ${Math.round(x.n/tot*100)}% dari seluruh kegiatan yang tercentang. Hebat! 🎉</p>`}
+function renderRecap(){
+  remember();
+  const names=S.names,ids=Object.keys(names);
+  const days=[];for(let i=RANGE-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(key(d))}
+  const cnt={};ids.forEach(id=>cnt[id]=0);
+  days.forEach(k=>(S.log[k]||[]).forEach(id=>{if(id in cnt)cnt[id]++}));
+  const total=Object.values(cnt).reduce((a,b)=>a+b,0);
+  RECAP=ids.map((id,i)=>({i,n:cnt[id],name:names[id].n,ico:names[id].ico,col:PAL[i%PAL.length]}));
+  let h=`<div class="card" style="text-align:center"><select onchange="RANGE=+this.value;renderRecap()"><option value="7" ${RANGE===7?'selected':''}>7 hari terakhir</option><option value="30" ${RANGE===30?'selected':''}>30 hari terakhir</option></select>`;
+  if(!total){h+='<p style="font-size:18px;margin:12px 0">Belum ada kegiatan yang tercentang. Mulai dari satu langkah kecil ya! 🌱</p></div>'}
+  else{
+    h+=`<p style="font-size:18px;margin:8px 0">Kamu sudah menyelesaikan <b>${total}</b> kegiatan. Keren sekali! 🎉</p>`+pieR(RECAP,total)+'<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px">'+RECAP.map(x=>`<span onclick="hiR(${x.i})" style="background:${x.col};color:#fff;padding:6px 12px;border-radius:14px;font-size:16px;cursor:pointer">${x.ico} ${esc(x.name)}</span>`).join('')+'</div><div id="detail" class="hid" style="margin-top:10px;text-align:center">Ketuk warna pada diagram untuk melihat persentase goal yang sudah selesai.</div></div>';
+  }
+  const mk=days.filter(k=>S.journal&&S.journal[k]&&S.journal[k].r);
+  h+='<div class="card"><h2>🪞 Jejak refleksi</h2>'+(mk.length?mk.slice().reverse().map(k=>{const j=S.journal[k];return `<div class="row" style="display:block"><b>${k}</b>${j.r?'<br>'+esc(j.r):''}</div>`}).join(''):'<p class="hid">Belum ada momen yang ditulis di rentang ini.</p>')+'</div>';
+  h+=bioRecap();
+  const prefix=today().slice(0,7),mc={'super bahagia':0,bahagia:0,normal:0,jelek:0};
+  Object.entries(S.mood).forEach(([k,v])=>{if(k.startsWith(prefix)&&v in mc)mc[v]++});
+  h+='<div class="card"><h2>Mood bulan ini</h2>'+Object.entries(mc).map(([k,v])=>`<div class="row"><span style="width:120px">${k}</span><div style="height:14px;background:var(--gold);width:${v*24}px;border-radius:7px;min-width:4px"></div>&nbsp;${v}</div>`).join('')+'</div>';
+  document.getElementById('recap-body').innerHTML=h;
+}
+const BIO=[
+{t:'sahabat',n:'Abu Bakar ash-Shiddiq'},
+{t:'sahabat',n:'Umar bin al-Khattab'},
+{t:'sahabat',n:'Utsman bin Affan'},
+{t:'sahabat',n:'Ali bin Abi Thalib'},
+{t:'sahabat',n:'Aisyah binti Abu Bakar'},
+{t:'sahabat',n:'Abu Hurairah'},
+{t:'sahabat',n:'Abdullah bin Abbas'},
+{t:'sahabat',n:'Bilal bin Rabah'},
+{t:'imam',n:'Imam asy-Syafi’i',l:'150 H / 767 M',w:'204 H / 820 M',tp:'Gaza, Palestina',bd:'Fiqih dan ushul fiqih'},
+{t:'imam',n:'Abu al-Hasan al-Asy’ari',l:'260 H / 873 M',w:'324 H / 935 M',tp:'Basra, Irak',bd:'Ilmu kalam dan akidah Ahlussunnah'},
+{t:'imam',n:'Imam al-Ghazali',l:'450 H / 1058 M',w:'505 H / 1111 M',tp:'Tus, Khurasan',bd:'Fiqih, tasawuf, dan ilmu kalam'},
+{t:'imam',n:'Imam al-Haramain al-Juwaini',l:'419 H / 1028 M',w:'478 H / 1085 M',tp:'Juwain, dekat Nishapur',bd:'Ushul fiqih dan ilmu kalam'}
+];
+function bioLine(b){return b.t==='sahabat'?`<b>${esc(b.n)}</b> <span class="hid">(sahabat)</span>`:`<b>${esc(b.n)}</b><br><span class="hid">Lahir ${b.l} · Wafat ${b.w}<br>Tempat lahir: ${b.tp}<br>Bidang: ${b.bd}</span>`}
+function bioMonthlyOld(){const b=BIO[new Date().getMonth()];return `<div class="card"><h2>Biografi bulan ${MN[new Date().getMonth()]}</h2>${bioLine(b)}</div>`}
+function bioAll(){return `<div class="card"><h2>Daftar sahabat &amp; imam</h2><p class="hid">Tanggal mengikuti penanggalan Hijriah dan Masehi, perkiraan. Periksa ulang dengan sumber rujukan.</p>${BIO.map(b=>`<div class="row" style="display:block">${bioLine(b)}</div>`).join('')}</div>`}
+let AC=null,arabTimer=null,arabDrone=null,arabGain=null,arabI=0;
+const HIJAZ=[293.66,311.13,369.99,392.00,440.00,466.16,523.25,587.33];
+const ARAB_PAT=[0,2,4,2,5,4,2,0,3,2,1,0];
+function ctx(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function chime(){try{const a=ctx(),t=a.currentTime,o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(980,t+.25);o.frequency.linearRampToValueAtTime(620,t+.7);f.type='bandpass';f.frequency.value=1200;f.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.08);g.gain.linearRampToValueAtTime(.25,t+.5);g.gain.linearRampToValueAtTime(0,t+.85);o.connect(f);f.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.9)}catch(e){}}
+function playArab(){if(arabTimer)return;try{const a=ctx();arabGain=a.createGain();arabGain.gain.value=.12;arabGain.connect(a.destination);arabDrone=a.createOscillator();arabDrone.type='sawtooth';arabDrone.frequency.value=73.42;const dg=a.createGain();dg.gain.value=.08;arabDrone.connect(dg);dg.connect(arabGain);arabDrone.start();arabTimer=setInterval(()=>{const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=HIJAZ[ARAB_PAT[arabI%ARAB_PAT.length]];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g);g.connect(arabGain);o.start(t);o.stop(t+1.7);arabI++},650)}catch(e){}}
+function stopArab(){if(arabTimer){clearInterval(arabTimer);arabTimer=null}if(arabDrone){try{arabDrone.stop()}catch(e){}arabDrone=null}}
+function mew(){try{const a=ctx(),t=a.currentTime,lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=7;lg.gain.value=30;lfo.connect(lg);[[0,950,1400],[.5,1050,1500]].forEach(([d,f1,f2])=>{const o=a.createOscillator(),g=a.createGain(),s=t+d;o.type='triangle';o.frequency.setValueAtTime(f1,s);o.frequency.linearRampToValueAtTime(f2,s+.18);o.frequency.linearRampToValueAtTime(f1*.85,s+.42);lg.connect(o.frequency);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.3,s+.05);g.gain.linearRampToValueAtTime(0,s+.45);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+.5)});lfo.start(t);lfo.stop(t+1.2)}catch(e){}}
+function bioMonthly(){const m=new Date().getMonth(),s=BIO.filter(b=>b.t==='sahabat'),im=BIO.filter(b=>b.t==='imam');const a=s[m%s.length],b=im[m%im.length];return `<div class="card"><h2>Biografi bulan ${MN[m]}</h2>${bioLine(a)}<div style="height:12px"></div>${bioLine(b)}</div>`}
+function bioRecap(){const m=new Date().getMonth(),s=BIO.filter(b=>b.t==='sahabat'),im=BIO.filter(b=>b.t==='imam');return `<div class="card"><h2>Rekap biografi ${MN[m]}</h2><p class="hid">Sahabat (nama saja)</p><p style="font-size:18px;line-height:1.8">${s.map(b=>`<span style="background:#fff9;border-radius:12px;padding:4px 10px;margin:3px;display:inline-block">${esc(b.n)}</span>`).join('')}</p><p class="hid">Imam (tanggal lahir–wafat, tempat lahir, bidang)</p>${im.map(b=>`<div class="row" style="display:block"><b>${esc(b.n)}</b><br><span class="hid">${b.l} – ${b.w}<br>Tempat lahir: ${b.tp}<br>Bidang: ${b.bd}</span></div>`).join('')}</div>`}
+
+</script>
 </body>
 </html>
